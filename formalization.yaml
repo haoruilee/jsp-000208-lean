@@ -1,0 +1,48 @@
+version: v0.4
+project:
+  name: "JSP-000208: Exponential Gap Distribution Among Consecutive Coprime Residues mod Primorials (Erdős #235)"
+  description: "Self-contained, pure-Mathlib Lean 4 formalization of Erdős Problem #235 (JSP-000208) and Hooley's theorem (1965): for primorials N_k = 2 · 3 · ... · p_k and any c ≥ 0, the proportion of consecutive gaps between coprime residues modulo N_k of size at most c · N_k / φ(N_k) converges to 1 - exp(-c). Proved via finite Bonferroni inequalities on binomial moments, exact CRT evaluation, a dyadic Chebyshev bound, and an elementary AM-GM + squarefree divisor-sum tail estimate."
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N25
+  - 11N36
+  - 11A07
+  - 68V20
+sources:
+- title: "On the difference between consecutive numbers prime to n. II"
+  authors:
+  - C. Hooley
+  type: paper
+  location: "https://www.erdosproblems.com/235"
+  relationship: formalizes
+  note: "Publ. Math. Debrecen 12 (1965), 39–49; Erdős Problem '#235'."
+status:
+  scope: "Complete unconditional pure-Mathlib proof of Erdos235.erdos_235, Erdos235.erdos_235.variants.hooley, and the unfolded pure-Mathlib bridges JSP000208Audit.ambient_erdos_235_pure_mathlib and JSP000208Audit.ambient_erdos_235_hooley_pure_mathlib."
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos235.erdos_235
+  - Erdos235.erdos_235.variants.hooley
+  - JSP000208Audit.ambient_erdos_235_pure_mathlib
+  - JSP000208Audit.ambient_erdos_235_hooley_pure_mathlib
+  - JSP000208Palomar.ambient_erdos_235_pure_mathlib
+  - JSP000208Palomar.ambient_erdos_235_hooley_pure_mathlib
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: "Directed, reviewed, and verified by @haoruilee; clean-room pure-Mathlib v4.36.0 proof with zero sorry, zero custom axioms, and zero native_decide."
+review:
+  status: "Pre-submission verification in progress; independent maintainer review pending."
